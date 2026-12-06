@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04';
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+  }
+}
+
+@layer components {
+  /* Standard card panel used across the app */
+  .tl-card {
+    @apply rounded-xl border border-tline bg-bg-panel shadow-panel;
+    background-image: linear-gradient(180deg, rgba(12, 24, 48, 0.55) 0%, rgba(10, 20, 36, 0) 220px);
+  }
+
+  /* Primary gradient button */
+  .tl-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-50;
+    background-image: linear-gradient(90deg, #2563eb 0%, #22d3ee 140%);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+  }
+  .tl-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  .tl-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-tline bg-transparent px-3.5 py-2 text-sm font-medium text-text-secondary transition-all duration-200 hover:border-tline-hover hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .tl-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-danger/40 bg-danger/10 px-3.5 py-2 text-sm font-medium text-danger transition-all duration-200 hover:bg-danger/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .tl-input {
+    @apply w-full rounded-lg border border-tline bg-bg-panel2 px-3 py-2 text-sm text-text-primary placeholder-text-muted transition-colors duration-200 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40;
+  }
+
+  .tl-select {
+    @apply tl-input cursor-pointer appearance-none pr-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238CA3C3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .tl-label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-text-secondary;
+  }
+
+  .tl-table-header {
+    @apply text-left text-xs font-medium uppercase tracking-wider text-text-secondary;
+  }
+
+  .tl-table-row-hover {
+    @apply transition-colors duration-150 hover:bg-white/[0.03];
+  }
+
+  /* Faint dotted world-map background utility */
+  .tl-dotted-map {
+    background-image: radial-gradient(rgba(140, 163, 195, 0.35) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    opacity: 0.05;
+  }
+
+  .tl-canvas-dots {
+    background-image: radial-gradient(rgba(140, 163, 195, 0.55) 1.2px, transparent 1.8px);
+    background-size: 16px 16px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #1e3a5c transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #1e3a5c;
+    border-radius: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #2a4d78;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Recharts tweaks for dark theme */
+.recharts-cartesian-axis-tick text {
+  fill: #5a7195;
+  font-size: 11px;
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}

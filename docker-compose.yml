@@ -1,0 +1,40 @@
+services:
+  tracelens:
+    build: .
+    container_name: tracelens
+    ports:
+      - "8765:8765"
+    environment:
+      TRACLENS_ENVIRONMENT: production
+      # REQUIRED: generate with python3 -c "import secrets; print(secrets.token_urlsafe(48))"
+      TRACLENS_SECRET_KEY: ${TRACLENS_SECRET_KEY:?set TRACLENS_SECRET_KEY in .env}
+      TRACLENS_BOOTSTRAP_ADMIN_EMAIL: ${TRACLENS_BOOTSTRAP_ADMIN_EMAIL:-admin@tracelens.local}
+      TRACLENS_BOOTSTRAP_ADMIN_PASSWORD: ${TRACLENS_BOOTSTRAP_ADMIN_PASSWORD:-}
+      TRACLENS_DEMO_MODE: "true"
+      TRACLENS_HIBP_API_KEY: ${TRACLENS_HIBP_API_KEY:-}
+      TRACLENS_GITHUB_TOKEN: ${TRACLENS_GITHUB_TOKEN:-}
+    volumes:
+      - tracelens-data:/app/backend/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # Optional production profile:
+  # docker compose --profile postgres up
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: tracelens
+      POSTGRES_USER: tracelens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracelens"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  tracelens-data:
+  pgdata:
